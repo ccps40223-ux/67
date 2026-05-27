@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Portfolio</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Noto Sans TC', sans-serif;
+      background:#f4c400;
+      color:#0a2f63;
+      overflow-x:hidden;
+      position:relative;
+    }
+
+    /* 背景筆刷感 */
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      background:
+      radial-gradient(circle at top left, rgba(255,255,255,.15), transparent 25%),
+      radial-gradient(circle at bottom right, rgba(255,255,255,.08), transparent 35%);
+      z-index:-5;
+    }
+
+    /* 左側葉片感線條 */
+    .leaf-decoration{
+      position:absolute;
+      left:-120px;
+      top:90px;
+      width:700px;
+      height:700px;
+      background:
+      repeating-linear-gradient(
+        -12deg,
+        #334d18 0px,
+        #334d18 14px,
+        transparent 14px,
+        transparent 46px
+      );
+      opacity:.75;
+      transform:rotate(-6deg);
+      z-index:0;
+      pointer-events:none;
+    }
+
+    header{
+      width:100%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:28px 60px;
+      position:relative;
+      z-index:10;
+    }
+
+    .logo{
+      font-family:'Cormorant Garamond', serif;
+      font-size:3rem;
+      color:#0a2f63;
+    }
+
+    nav{
+      display:flex;
+      gap:30px;
+    }
+
+    nav a{
+      text-decoration:none;
+      color:#0a2f63;
+      font-weight:500;
+      transition:.3s;
+    }
+
+    nav a:hover{
+      opacity:.65;
+    }
+
+    /* Hero */
+
+    .hero{
+      min-height:88vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:90px;
+      padding:40px 80px;
+      position:relative;
+      z-index:2;
+    }
+
+    /* 藍色橢圓 */
+
+    .photo-frame{
+      width:430px;
+      height:650px;
+      background:#75c1f2;
+      border-radius:230px;
+      overflow:hidden;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      flex-shrink:0;
+      box-shadow:0 20px 40px rgba(0,0,0,.15);
+      position:relative;
+    }
+
+    .photo-frame img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    .content{
+      max-width:560px;
+    }
+
+    .content h1{
+      font-family:'Cormorant Garamond', serif;
+      font-size:6rem;
+      line-height:1;
+      color:#a50000;
+      margin-bottom:18px;
+    }
+
+    .content p{
+      font-size:1.1rem;
+      line-height:1.9;
+      margin-bottom:42px;
+      color:#0a2f63;
+    }
+
+    .button-group{
+      display:flex;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:16px 34px;
+      border-radius:999px;
+      background:#002d67;
+      color:white;
+      text-decoration:none;
+      font-weight:500;
+      transition:.3s;
+      letter-spacing:.5px;
+    }
+
+    .btn:hover{
+      transform:translateY(-3px);
+      box-shadow:0 10px 20px rgba(0,0,0,.18);
+    }
+
+    footer{
+      text-align:center;
+      padding:30px;
+      color:#0a2f63;
+      font-size:.9rem;
+    }
+
+    /* RWD */
+
+    @media(max-width:960px){
+
+      header{
+        padding:24px;
+      }
+
+      nav{
+        display:none;
+      }
+
+      .hero{
+        flex-direction:column;
+        text-align:center;
+        padding:40px 20px 80px;
+        gap:50px;
+      }
+
+      .photo-frame{
+        width:300px;
+        height:460px;
+      }
+
+      .content h1{
+        font-size:4rem;
+      }
+
+      .button-group{
+        justify-content:center;
+      }
+
+      .leaf-decoration{
+        width:400px;
+        height:500px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- 背景裝飾 -->
+  <div class="leaf-decoration"></div>
+
+  <!-- 導覽列 -->
+  <header>
+
+    <div class="logo">
+      Portfolio
+    </div>
+
+    <nav>
+      <a href="#about">About</a>
+      <a href="#works">Works</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+  </header>
+
+  <!-- 主視覺 -->
+  <section class="hero">
+
+    <!-- 個人照片 -->
+    <div class="photo-frame">
+      <img src="me.jpg" alt="我的照片">
+    </div>
+
+    <!-- 右側內容 -->
+    <div class="content">
+
+      <h1>
+        YOUR<br>
+        NAME
+      </h1>
+
+      <p id="about">
+        我是一位設計師 / 創作者，
+        喜歡將鮮明色彩、極簡排版與視覺層次結合，
+        打造具有辨識度與情緒感的作品。
+      </p>
+
+      <div class="button-group">
+
+        <!-- 作品 PDF -->
+        <a class="btn" id="works" href="work(1).pdf" target="_blank">
+          查看作品集
+        </a>
+
+        <!-- Email -->
+        <a class="btn" id="contact" href="mailto:yourmail@example.com">
+          聯絡我
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <footer>
+    © 2026 Your Name. All Rights Reserved.
+  </footer>
+
+</body>
+</html>
